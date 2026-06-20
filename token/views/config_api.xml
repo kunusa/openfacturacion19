@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+	<data>
+		<!--*************************************Tree*************************************-->
+		<!--api.configuration-->
+		<record model='ir.ui.view' id='api_configuration_tree'>
+			<field name='name'>api.configuration.tree</field>
+			<field name='model'>api.configuration</field>
+			<field name='arch' type='xml'>
+				<list>
+					<field name='url'/>
+					<field name='usuario'/>
+					<field name='contrasena' password="True"/>
+				</list>
+			</field>
+		</record>
+		<!--************************************from************************************ -->
+		<!--from diot_consult-->
+		<record model="ir.ui.view" id="api_configuration_form">
+			<field name="name">api.configuration.form</field>
+			<field name="model">api.configuration</field>
+			<field name="arch" type="xml">
+				<form string="description">
+					<header>
+						<button name="validar_usuario" string="Validar Usuario" type="object" class="oe_highlight" invisible="state == 'validado'" confirm="Desear comprobar el usuario y la Contrasena?" />
+						<button name="volver_a_validar_usuario" string="Volver a Validar Usuario" invisible="state == 'validar'" type="object" class="oe_highlight"/>
+						<field name="state" widget="statusbar" nolabel="1" statusbar_visible="validar,validado"/> 
+					</header>
+					<sheet>
+						<group>
+							<field name='url' limit="1"/>
+							<field name='usuario' />
+							<field name='contrasena' password="True"/>
+							<field name='token'/>
+							<field name='feha_exp'/>
+							<field name='uuid' invisible='1'/>
+						</group>
+					</sheet>
+				</form>
+			</field>
+		</record>
+		<!--***********************************Accion***********************************-->
+		<!--Accion Codigo postal-->
+		<record id="action_api_configuration" model="ir.actions.act_window">
+			<field name="name">Configuracion del token y servicio de api</field>
+			<field name="res_model">api.configuration</field>
+			<field name="view_mode">list,form</field>
+		</record>
+		<!--**********************************menuitem**********************************-->
+		<menuitem id="open_api_menu_principal" name="Configuración api" web_icon="token,static/src/opensolution_api_icon.png"/>
+		<menuitem id="api_menu_configuracion" name="Configuración" parent="open_api_menu_principal" action="action_api_configuration"/>
+	</data>
+</odoo>

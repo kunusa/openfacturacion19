@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="catalogos_open_menu"
+        name="Catálogos OpenSolution"
+         />
+
+    <menuitem id="cfdi_open_menu" name="CFDI" parent="catalogos_open_menu">
+        <menuitem id="cfdi_menu_uso_cfdi" name="Uso CFDI" action="action_cfdi_uso_cfdi" sequence = "2"/>
+        <menuitem id="cfdi_menu_productos_servicios" name="Productos y Servicios" action="action_cfdi_clave_prod_serv" sequence = "3"/>
+        <menuitem id="cfdi_menu_clave_unidad" name="Clave unidad" action="action_cfdi_clave_unidad" sequence = "4"/>    
+        <menuitem id="cfdi_menu_motivos_cancelacion" name="Motivos de Cancelacion"  action="action_cfdi_motivos_cancela" sequence = "5" />
+        <menuitem id="cfdi_menu_tipo_relacion" name="Tipo de Relacion" action="action_cfdi_tipo_relacion" sequence = "6"/>
+    </menuitem>
+
+    <menuitem id="facturacion_open_menu" name="Facturación" parent="catalogos_open_menu" >
+        <menuitem id="cfdi_menu_forma_de_pago" name="Forma de Pago"  action="action_cfdi_forma_pago"/>
+        <menuitem id="cfdi_menu_metodo_pago" name="Metodo de Pago"  action="action_cfdi_metodo_pago"/>
+        <menuitem id="cfdi_menu_impuestos" name="Impuestos"  action="action_cfdi_impuestos"/>
+        <menuitem id="cfdi_menu_tasa_o_cuota" name="Tasa o cuota"  action="action_cfdi_tasa_cuota"/>    
+        <menuitem id="cfdi_menu_tipo_factor" name="Tipo factor" action="action_cfdi_tipo_factor"/>
+        <menuitem id="cfdi_menu_bancos" name="Bancos" action="action_cfdi_bancos"/>
+        <menuitem id="cfdi_menu_periodicidad" name="Periodicidad"  action="action_cfdi_c_periodicidad"/>
+        <menuitem id="cfdi_menu_meses" name="Meses"  action="action_cfdi_c_meses"/>
+        <menuitem id="cfdi_menu_country_state_partner" name="Estados"  action="base.action_country_state"/>
+    </menuitem>
+
+</odoo>

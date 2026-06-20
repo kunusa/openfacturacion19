@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_account_payment_form_inherit_detail_tax" model="ir.ui.view">
+            <field name="name">account.payment.inherit.detail.tax</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="open-facturacion.view_account_payment_form_inherit_doctos" />
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Detalle de impuestos para REP" invisible="is_internal_transfer == True">
+                        <field name="detail_taxes_rep_ids" widget="section_and_note_one2many"
+                            mode="tree,kanban" nolabel="1">
+                            <!-- Parte creada para la seccion o nota -->
+                            <form>
+                                <field name="display_type" invisible="1" />
+                                <field name="sequence" invisible="1" />
+                                <label for="name" string="Descripcion" invisible="display_type != False" />
+                                <label for="name" string="Section Name (eg. Products, Services)"
+                                    invisible="display_type != 'line_section'"/>
+                                <label for="name" string="Note"
+                                    invisible="display_type != 'line_note'"/>
+                                <field name="name" />
+                            </form>
+                            <!-- Parte de tree normal del modelo -->
+                            <list string="Taxes rep line" editable="bottom">
+                                <!-- Parte creada para la seccion o nota -->
+                                <control>
+                                    <create string="Agregar linea" />
+                                    <create string="Agregar una seccion"
+                                        context="{'default_display_type': 'line_section'}" />
+                                    <create string="Agregar una nota"
+                                        context="{'default_display_type': 'line_note'}" />
+                                </control>
+                                <field name="sequence" widget="handle" />
+                                <field name="display_type" invisible="1" />
+                                <!-- Parte de tree normal del modelo -->
+                                <field name="payment_id" invisible="1" />
+                                <field name="invoice_id" invisible="1" />
+                                <field name="name" widget="section_and_note_text" />
+                                <field name="proportion" />
+                                <field name="factor_type_id" />
+                                <field name="rate_fee_id" />
+                                <field name="tax_type" />
+                                <field name="base_amount" />
+                                <field name="tax_amount" sum="Total" />
+                                <field name="account_tax_id" invisible="1" />
+                                <field name="tipo_impuesto_id" invisible="1" />
+                            </list>
+                        </field>
+
+                    </page>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

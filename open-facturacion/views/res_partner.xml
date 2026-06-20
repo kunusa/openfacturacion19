@@ -1,0 +1,35 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="clientes_mexico_form">
+            <field name="name">formulario.clientes.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//page[@name='sales_purchases']" position="before">
+                    <page name="configuracion_cfdi_4_0" string="Preferencias CFDI 4.0">
+                        <group>
+                            <field name="metodo_pago_id"  options="{'no_create': True, 'no_open':True}"/>
+                            <field name="uso_cfdi_id"  options="{'no_create': True, 'no_open':True}"/>
+                            <field name="forma_pago_id"  options="{'no_create': True, 'no_open':True}"/>
+                        </group>
+                    </page>
+                    <page name="partner_notifica_ids" string="Notificaciones">
+                        <field name="partner_notifica_ids" nolabel="1" widget="one2many_list" mode="list" >
+                                <list string="Invoice Lines" editable="bottom">
+                                    <field name="correo"/>
+                                </list>
+                        </field>
+                    </page>
+                </xpath>
+                <xpath expr="//field[@name='street']" position="after">
+                    <field name="colonia" placeholder="Colonia"/>
+                    <field name="numero_ext" placeholder="No. Exterior"/>
+                    <field name="numero_int" placeholder="No. Interior"/>
+                </xpath>
+                <xpath expr="//field[@name='city']" position="after">
+                    <field name="municipio" placeholder="Municipio"/>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

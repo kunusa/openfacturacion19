@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <data noupdate="1">
+        <record id="api_configuracion_1" model="api.configuration" >
+            <field name="url">http://apt.opensolution.com.mx:8001/</field>
+            <field name="usuario">prueba</field>
+            <field name="contrasena">contrasena</field>
+        </record>
+    </data>
+</odoo>

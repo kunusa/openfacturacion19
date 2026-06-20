@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="global_invoice_wizard_form" model="ir.ui.view">
+        <field name="name">global.invoice.wizard</field>
+        <field name="model">global.invoice.wizard</field>
+        <field name="arch" type="xml">
+            <form string= "Crear Factua Global">
+                <group>
+                  <group>
+                    <field name="c_meses" options="{'no_create': True}"/>
+                    <field name="year"/>
+                    <field name="c_periodicidad" options="{'no_create': True}"/>
+                  </group>
+                  <group>
+                    <div class="alert alert-info" role="alert" colspan="2">
+                      Se sugiere poner la forma de pago de la Orden de Venta con mayor Precio
+                    </div>
+                    <field name="forma_pago_id" options="{'no_create': True}"/>
+                    <div class="alert alert-info" role="alert" colspan="2">
+                      Se debe registrar siempre la clave “PUE”
+                    </div>
+                    <field name="metodo_pago_id" options="{'no_create': True}"/>
+                  </group>
+                </group>
+                <footer>
+                  <button 
+                      string='Generar Factura' 
+                      name="generate_global_invoce" 
+                      icon="fa-share-square-o" 
+                      type="object" 
+                      class="btn-primary"/>
+                  <button 
+                      string="Cancel" 
+                      class="btn-secondary" 
+                      special="cancel"/>
+              </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

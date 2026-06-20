@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cfdi_account_tax_inherit" model="ir.ui.view">
+        <field name="name">cfdi.account.tax.inherit</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form" />
+        <field name="arch" type="xml">
+        <xpath expr="//notebook" position="inside">
+            <page name="Claves Sat" string="Asignar clave del catalogo del Sat">
+                <group>
+                    <field name="tipo_impuesto_id"/>
+                    <field name="tipo_factor_id"/>
+                    <field name="tasa_o_cuota_id"/>
+                    <field name="traslado_retenido"/>
+                </group>
+            </page>
+
+        </xpath>
+        </field>
+    </record>
+</odoo>

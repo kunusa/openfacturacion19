@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_advance" model="ir.ui.view">
+        <field name="name">sale.order.form.advance</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Botón en el header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_create_advance_payment" 
+                        string="Generar CFDI Anticipo" 
+                        type="object" 
+                        class="btn-primary"
+                        icon="fa-money-bill-wave"/>
+            </xpath>
+            
+            <!-- Botón estadístico para ver anticipos -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_advance_payments" type="object"
+                        class="oe_stat_button" icon="fa-bars"
+                        invisible="not advance_payments_count">
+                    <div class="o_form_field o_stat_info">
+                        <span class="o_stat_text">
+                            <span class="o_stat_text">
+                                <field name="advance_payments_count"/>
+                                Anticipos
+                            </span>
+                            <field name="advance_payments_total" 
+                                widget="monetary" 
+                                options="{'currency_field': 'currency_id'}"/>
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
