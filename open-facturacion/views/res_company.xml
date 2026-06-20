@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="view_res_company_fields_inherit_from">
+            <field name="name">res.company.fields.inherit_from</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form" />
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='currency_id']" position="after">
+                    <separator string="Preferencias CFDI 4.0" colspan="2"/>
+                    <field name="clave_prod_catalogo_sat_id" />
+                    <field name="color_cfdi" />
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

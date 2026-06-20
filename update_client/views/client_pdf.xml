@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <!-- Header en el partner: definido aquí para no depender de open-facturacion actualizado -->
+    <record id="res_partner_form_add_header" model="ir.ui.view">
+      <field name="name">res.partner.form.add.header</field>
+      <field name="model">res.partner</field>
+      <field name="inherit_id" ref="base.view_partner_form"/>
+      <field name="priority" eval="1"/>
+      <field name="arch" type="xml">
+        <xpath expr="//sheet" position="before">
+          <header/>
+        </xpath>
+      </field>
+    </record>
+
+    <record id="view_partner_form_constancia_fiscal_header" model="ir.ui.view">
+      <field name="name">res.partner.form.constancia.fiscal.header</field>
+      <field name="model">res.partner</field>
+      <field name="inherit_id" ref="update_client.res_partner_form_add_header"/>
+      <field name="priority" eval="50"/>
+      <field name="arch" type="xml">
+        <xpath expr="//form/header[1]" position="inside">
+          <button
+              name="action_open_update_client_wizard"
+              string="Actualizar con constancia"
+              type="object"
+              class="oe_highlight"
+          />
+        </xpath>
+      </field>
+    </record>
+
+    <record id="view_partner_form_constancia_fiscal_cfdi" model="ir.ui.view">
+      <field name="name">res.partner.form.constancia.fiscal.cfdi</field>
+      <field name="model">res.partner</field>
+      <field name="inherit_id" ref="open-facturacion.clientes_mexico_form"/>
+      <field name="arch" type="xml">
+        <xpath expr="//field[@name='metodo_pago_id']" position="before">
+          <field
+              name="archivo_pdf_cliente"
+              filename="archivo_pdf_cliente_filename"
+              widget="binary"
+              invisible="1"
+          />
+          <field name="archivo_pdf_cliente_filename" invisible="1"/>
+        </xpath>
+      </field>
+    </record>
+
+    <record id="update_client_wizard_form" model="ir.ui.view">
+      <field name="name">update.client.wizard.form</field>
+      <field name="model">update.client.wizard</field>
+      <field name="arch" type="xml">
+        <form string="Constancia fiscal">
+          <group>
+            <field name="partner_id" readonly="1" force_save="1"/>
+            <field name="archivo_constancia" filename="archivo_constancia_filename" widget="binary"/>
+            <field name="archivo_constancia_filename" invisible="1"/>
+          </group>
+          <footer>
+            <button name="action_procesar_constancia" string="Continuar" type="object" class="btn-primary"/>
+            <button string="Cancelar" special="cancel"/>
+          </footer>
+        </form>
+      </field>
+    </record>
+  </data>
+</odoo>

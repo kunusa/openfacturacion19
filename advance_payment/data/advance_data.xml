@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Producto y servicio necesario para crear el producto anticipo mover a facturacion 17 -->
+        <record id="clave_prod_serv_84111506" model="cfdi.clave_prod_serv">
+            <field name="c_claveprodserv">84111506</field>
+            <field name="descripcion">Servicios de facturación</field>
+            <field name="incluir_iva_trasladado">Opcional</field>
+            <field name="incluir_ieps_trasladado">Opcional</field>
+        </record>
+
+        <!-- Clave unidad necesario para crear el producto anticipo mover a facturacion 17 -->
+        <record id="clave_unidad_act" model="cfdi.clave_unidad">
+            <field name="c_claveunidad">ACT</field>
+            <field name="nombre">Actividad</field>
+            <field name="nota">Clave unidad act</field>
+        </record>
+
+        <!-- Producto anticipo -->
+        <record id="product_service_advance" model="product.product">
+            <field name="default_code">ACT-84111506</field>
+            <field name="name">Anticipo del bien o servicio</field>
+            <field name="type">service</field>
+            <field name="invoice_policy">order</field>
+            <field name="uom_id" ref="uom.product_uom_unit"/>
+            <field name="uom_po_id" ref="uom.product_uom_unit"/>
+            <field name="list_price">0.0</field>
+            <field name="clave_prod_catalogo_sat_id" ref="clave_prod_serv_84111506"/>
+            <field name="clave_unidad_clave_catalogo_sat_id" ref="clave_unidad_act"/>
+        </record>
+
+        <!-- Diario para el anticipo -->
+        <record id="account_journal_advance" model="account.journal">
+            <field name='name'>Anticipos</field>
+            <field name='type'>sale</field>
+            <field name='code'>ANT</field>
+            <field name='refund_sequence' eval="False"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_account_payment_form_inherit_doctos" model="ir.ui.view">
+            <field name="name">account.payment.inherit.doctos</field>
+            <field name="model">account.payment</field>
+            <field name="inherit_id" ref="account.view_account_payment_form" />
+            <field name="arch" type="xml">
+
+
+                <xpath expr="/form/sheet" position="inside">
+                    <notebook colspan="4">
+                        <page string="Tabla de Pagos" invisible = "is_internal_transfer == True ">
+                            <button string="Actualizar Impuestos REP" name="create_impuestos_rep"
+                                type="object" class="oe_highlight" />
+                            <field name="documentos_relacionados" nolabel="1" widget="one2many_list"
+                                context="{'default_id_cliente':partner_id}">
+                                <tree string="Invoice Lines" editable="bottom">
+                                    <!-- <field name="domain_facturas" invisible="0" /> -->
+                                    <field name="id_cliente" readonly="1" invisible="0" />
+                                    <field name="clientex" />
+                                    <field name="move_id" required="1"
+                                        options="{'no_create': True, 'no_create_edit':True}"
+                                        domain="[('state','in',['posted'])]" />
+                                    <field name="uuid_documento" readonly="1" />
+                                    <field name="moneda_dr" readonly="1" />
+                                    <field name="tipocambio_dr" readonly="1" />
+                                    <field name="tc_payment" readonly="1" />
+                                    <field name="imp_saldo_ant" widget="monetary" readonly="0" />
+                                    <field name="importe_pagado" readonly="0" widget="monetary" />
+
+                                    <field name="imp_saldo_insoluto" readonly="0" widget="monetary"
+                                        sum="A pagar" />
+                                    <field name="num_parcialidad" />
+                                    <field name="importe_pagado_moneda" widget="monetary"
+                                        sum="Pagado" />
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>
