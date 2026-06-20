@@ -8,7 +8,7 @@
             <field name="arch" type="xml">
 
                 <xpath expr="//button[@name='action_draft']" position="before">
-                    <button name="generar_timbre" string="Timbrar" type="object" class="oe_highlight" state="posted" invisible="timbrada == 'Timbrada' or partner_type == 'supplier' or state in ('draft','cancel')"/>
+                    <button name="generar_timbre" string="Timbrar" type="object" class="oe_highlight" invisible="timbrada == 'Timbrada' or partner_type == 'supplier' or state in ('draft','cancel')"/>
                     <button name="cancelar_pago_timbrado" string="Cancelar CFDI" type="object" icon="fa-file-text" invisible="state not in ('posted')"/>
                     <!-- <button name="reprint_pdf" string="Reimpresión CFDI" type="object" icon="fa-file-text" invisible="state not in ('posted')"/> -->
                     <button name="reprint_pdf" string="Reimprimir CFDI" type="object" icon="fa-file-pdf-o" invisible="state not in ('posted')" class="btn-primary"

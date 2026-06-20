@@ -67,7 +67,7 @@
                             <field name="invoice_payment_term_id" placeholder="Terms"/>
                         </div>
                         <label for="ref" string="Bill Reference" invisible="move_type not in ('in_invoice', 'in_receipt', 'in_refund')"/>
-                        <field name="ref" nolabel="1" nvisible="move_type not in ('in_invoice', 'in_receipt', 'in_refund')"/>
+                        <field name="ref" nolabel="1" invisible="move_type not in ('in_invoice', 'in_receipt', 'in_refund')"/>
                         <field name="ref" invisible="move_type in ('in_invoice', 'in_receipt', 'in_refund', 'out_invoice', 'out_refund')" />
                         <field name="tax_cash_basis_origin_move_id" invisible="tax_cash_basis_origin_move_id == False" />
                         <field name="payment_reference" invisible="move_type not in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund', 'out_receipt', 'in_receipt')" readonly="state != 'draft'"/>
